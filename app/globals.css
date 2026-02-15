@@ -1,42 +1,92 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ✅ Eye-friendly clinic theme (less harsh than pure black) */
+:root {
+  /* Softer dark surfaces */
+  --clinic-bg: 14 16 20;        /* deep slate */
+  --clinic-card: 22 25 31;      /* card surface */
+  --clinic-border: 55 60 70;    /* borders */
+  --clinic-text: 242 244 248;   /* main text */
+  --clinic-muted: 186 192 204;  /* secondary text */
+
+  /* Brand accents */
+  --clinic-red: 120 12 18;      /* dark red */
+  --clinic-gold: 186 140 26;    /* dark yellow/gold */
 }
 
 html,
 body {
-  max-width: 100vw;
-  overflow-x: hidden;
+  height: 100%;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  background: rgb(var(--clinic-bg));
+  color: rgb(var(--clinic-text));
+  font-size: 16px; /* ✅ bigger base */
+  line-height: 1.55;
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+/* ✅ improve readability */
+h1,
+h2,
+h3,
+h4 {
+  letter-spacing: 0.2px;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+/* Reusable UI helpers */
+@layer components {
+  .card {
+    @apply bg-clinicCard border border-clinicBorder rounded-xl2 shadow-soft;
+  }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+  .btn {
+    @apply inline-flex items-center justify-center rounded-lg px-4 py-2
+      font-semibold transition active:scale-[0.99]
+      disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-clinicRed text-white hover:opacity-95;
+  }
+
+  .btn-accent {
+    @apply btn bg-clinicGold text-black hover:opacity-95;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent border border-clinicBorder text-clinicText hover:bg-white/5;
+  }
+
+  /* ✅ Date button that stands out (same as accent but named for clarity) */
+  .btn-date {
+    @apply btn bg-clinicGold text-black hover:opacity-95;
+  }
+
+  /* ✅ inputs are brighter + easier to see */
+  .input {
+    @apply w-full rounded-lg bg-white/5 border border-clinicBorder px-4 py-3
+      text-clinicText placeholder:text-clinicMuted outline-none
+      focus:ring-2 focus:ring-clinicGold/40 focus:border-clinicGold/60;
+    font-size: 16px;
+  }
+
+  /* ✅ Select/Dropdown looks different from input/table */
+  .select {
+    @apply w-full rounded-lg bg-clinicCard border border-clinicGold/40 px-4 py-3
+      text-clinicText outline-none
+      focus:ring-2 focus:ring-clinicGold/40 focus:border-clinicGold/70;
+    font-size: 16px;
+  }
+
+  .label {
+    @apply text-sm font-semibold text-clinicMuted;
+  }
+
+  /* ✅ bigger table text */
+  .tableBase {
+    @apply w-full text-[15px] md:text-[16px];
   }
 }
